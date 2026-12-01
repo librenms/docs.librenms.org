@@ -245,6 +245,10 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.librenms.org/Alerting/Transports/Notifly/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.librenms.org/Alerting/Transports/OS-Ticket/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
