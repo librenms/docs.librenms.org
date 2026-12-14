@@ -393,6 +393,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://docs.librenms.org/Developing/Polling-Methods/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://docs.librenms.org/Developing/SNMP-Traps/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
