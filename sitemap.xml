@@ -321,6 +321,10 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://docs.librenms.org/Alerting/Transports/TeamPager/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://docs.librenms.org/Alerting/Transports/Telegram/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
