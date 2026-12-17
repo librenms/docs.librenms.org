@@ -4,25 +4,29 @@
 </code></pre></div> <ul> <li>Filter all 'power' sensors with description matching regexp <code>'/ Power [TR]x /'</code> for Operating System iosxr.</li> </ul> <div class=highlight><pre><span></span><code><span class=nv>$config</span><span class=p>[</span><span class=s1>&#39;os&#39;</span><span class=p>][</span><span class=s1>&#39;iosxr&#39;</span><span class=p>][</span><span class=s1>&#39;disabled_sensors_regex&#39;</span><span class=p>][</span><span class=s1>&#39;power&#39;</span><span class=p>][]</span> <span class=o>=</span> <span class=s1>&#39;/ Power [TR]x /&#39;</span><span class=p>;</span>
 </code></pre></div> <ul> <li>Ignore all temperature sensors</li> </ul> <div class=highlight><pre><span></span><code><span class=nv>$config</span><span class=p>[</span><span class=s1>&#39;disabled_sensors&#39;</span><span class=p>][</span><span class=s1>&#39;temperature&#39;</span><span class=p>]</span> <span class=o>=</span> <span class=k>true</span><span class=p>;</span>
 </code></pre></div> <ul> <li>Filter all sensors matching with description regexp <code>'/PEM Iout/'</code>.</li> </ul> <div class=highlight><pre><span></span><code><span class=nv>$config</span><span class=p>[</span><span class=s1>&#39;disabled_sensors_regex&#39;</span><span class=p>][]</span> <span class=o>=</span> <span class=s1>&#39;/PEM Iout/&#39;</span><span class=p>;</span>
-</code></pre></div> <h3 id=ignoring-interfaces>Ignoring Interfaces</h3> <p>See also: <a href=../../../Support/Configuration/#interfaces-to-be-ignored>Global Ignoring Interfaces Config</a></p> <blockquote> <p>LibreNMS combines these settings with the global settings. Only <code>good_if</code> cancels a global setting.</p> </blockquote> <div class=highlight><pre><span></span><code><span class=nt>empty_ifdescr</span><span class=p>:</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class=w> </span><span class=c1># allow empty ifDescr</span>
-<span class=nt>bad_if</span><span class=p>:</span><span class=w> </span><span class=c1># ifDescr (substring, case insensitive)</span>
-<span class=w>    </span><span class="p p-Indicator">-</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">lp0</span>
-<span class=nt>bad_if_regexp</span><span class=p>:</span><span class=w> </span><span class=c1># ifDescr (regex, case insensitive)</span>
-<span class=w>    </span><span class="p p-Indicator">-</span><span class=w> </span><span class=s>&quot;/^ng[0-9]+$/&quot;</span>
-<span class=nt>bad_ifname_regexp</span><span class=p>:</span><span class=w> </span><span class=c1># ifName (regex, case insensitive)</span>
-<span class=w>    </span><span class="p p-Indicator">-</span><span class=w> </span><span class=s>&quot;/^xdsl_channel</span><span class=nv> </span><span class=s>/&quot;</span>
-<span class=nt>bad_ifalias_regexp</span><span class=p>:</span><span class=w> </span><span class=c1># ifAlias (regex, case insensitive)</span>
-<span class=w>    </span><span class="p p-Indicator">-</span><span class=w> </span><span class=s>&quot;/^vlan/&quot;</span>
-<span class=nt>bad_iftype</span><span class=p>:</span><span class=w> </span><span class=c1># ifType (substring)</span>
-<span class=w>    </span><span class="p p-Indicator">-</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">sonet</span>
-<span class=nt>good_if</span><span class=p>:</span><span class=w> </span><span class=c1># ignore all other bad_if settings ifDescr (substring, case insensitive)</span>
-<span class=w>    </span><span class="p p-Indicator">-</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">virtual</span>
-<span class="l l-Scalar l-Scalar-Plain">bad_ifoperstatus</span><span class=w> </span><span class=c1># IfOperStatus (substring, case insensitive)</span>
-<span class=w>    </span><span class="p p-Indicator">-</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">notPresent</span>
-</code></pre></div> <h3 id=controlling-interface-labels>Controlling interface labels</h3> <p>By default, LibreNMS uses ifDescr as the label of a port. <code>ifname</code> and <code>ifalias</code> override this default. Set only one of the two. The user supplies ifAlias. <code>ifindex</code> adds the ifIndex to the end of the port label.</p> <div class=highlight><pre><span></span><code><span class=nt>ifname</span><span class=p>:</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class=nt>ifalias</span><span class=p>:</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-
-<span class=nt>ifindex</span><span class=p>:</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div> <h3 id=ignoring-interfaces>Ignoring Interfaces</h3> <p>See also: <a href=../../../Support/Configuration/#interfaces-to-be-ignored>Global Ignoring Interfaces Config</a></p> <blockquote> <p>LibreNMS combines <code>ports.exclude</code> lists with the global settings. An OS <code>ports.include</code> list replaces the global list for that column and keeps matching ports even when an exclude setting matches them.</p> </blockquote> <p>Each list is keyed by the IF-MIB column it matches. A value written as <code>/regex/</code> is a regular expression, any other value matches as a substring. Matching ignores case, except for <code>ifType</code> and <code>ifOperStatus</code>.</p> <div class=highlight><pre><span></span><code><span class=nt>ports</span><span class=p>:</span>
+<span class=w>    </span><span class=nt>include</span><span class=p>:</span><span class=w> </span><span class=c1># keep the port even when an exclude setting matches it</span>
+<span class=w>        </span><span class=nt>ifDescr</span><span class=p>:</span>
+<span class=w>            </span><span class="p p-Indicator">-</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">virtual</span>
+<span class=w>    </span><span class=nt>exclude</span><span class=p>:</span>
+<span class=w>        </span><span class=nt>empty_ifDescr</span><span class=p>:</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class=w> </span><span class=c1># ports without ifDescr, ifName and ifAlias are always skipped</span>
+<span class=w>        </span><span class=nt>ifDescr</span><span class=p>:</span>
+<span class=w>            </span><span class="p p-Indicator">-</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">lp0</span>
+<span class=w>            </span><span class="p p-Indicator">-</span><span class=w> </span><span class=s>&quot;/^ng[0-9]+$/&quot;</span>
+<span class=w>        </span><span class=nt>ifName</span><span class=p>:</span>
+<span class=w>            </span><span class="p p-Indicator">-</span><span class=w> </span><span class=s>&quot;/^xdsl_channel</span><span class=nv> </span><span class=s>/&quot;</span>
+<span class=w>        </span><span class=nt>ifAlias</span><span class=p>:</span>
+<span class=w>            </span><span class="p p-Indicator">-</span><span class=w> </span><span class=s>&quot;/^vlan/&quot;</span>
+<span class=w>        </span><span class=nt>ifType</span><span class=p>:</span>
+<span class=w>            </span><span class="p p-Indicator">-</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">sonet</span>
+<span class=w>        </span><span class=nt>ifOperStatus</span><span class=p>:</span>
+<span class=w>            </span><span class="p p-Indicator">-</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">notPresent</span>
+</code></pre></div> <h3 id=controlling-interface-labels>Controlling interface labels</h3> <p>By default, LibreNMS uses <code>ifDescr</code> as the label of a port. Set <code>ports.label.source</code> to an IF-MIB column (<code>ifDescr</code>, <code>ifName</code>, <code>ifAlias</code>, or <code>ifIndex</code>), or a list of columns joined with spaces. If the result is empty, LibreNMS falls back to <code>ifDescr</code>.</p> <div class=highlight><pre><span></span><code><span class=nt>ports</span><span class=p>:</span>
+<span class=w>    </span><span class=nt>label</span><span class=p>:</span>
+<span class=w>        </span><span class=nt>source</span><span class=p>:</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">ifName</span>
+</code></pre></div> <p>To append <code>ifIndex</code> to <code>ifDescr</code>:</p> <div class=highlight><pre><span></span><code><span class=nt>ports</span><span class=p>:</span>
+<span class=w>    </span><span class=nt>label</span><span class=p>:</span>
+<span class=w>        </span><span class=nt>source</span><span class=p>:</span><span class=w> </span><span class="p p-Indicator">[</span><span class=nv>ifDescr</span><span class="p p-Indicator">,</span><span class=w> </span><span class=nv>ifIndex</span><span class="p p-Indicator">]</span>
 </code></pre></div> <h3 id=poller-and-discovery-modules>Poller and Discovery Modules</h3> <p>You can enable and disable each discovery module and poller module for one OS. The defaults are usually correct, so few changes are necessary. You can enable and disable a module for one device in the web interface. You can also do this for one OS or globally in <code>config.php</code>. A poller module usually needs its discovery module.</p> <p>Do not set these values to false in an OS definition, unless the module makes the polling much worse. A module in the definition reduces the control of the user.</p> <div class=highlight><pre><span></span><code><span class=nt>poller_modules</span><span class=p>:</span>
 <span class=w>    </span><span class=nt>bgp-peers</span><span class=p>:</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class=nt>discovery_modules</span><span class=p>:</span>
