@@ -152,23 +152,27 @@ curl -H &#39;Authorization: Bearer YOURAPITOKENHERE&#39; https://foo.example/api
 <span class=w>    </span><span class=p>],</span>
 <span class=w>    </span><span class=nt>&quot;count&quot;</span><span class=p>:</span><span class=w> </span><span class=mi>100</span>
 <span class=p>}</span>
-</code></pre></div> <h3 id=list_ipsec><code>list_ipsec</code></h3> <p>List the current IPSec tunnels which are active.</p> <p>Route: <code>/api/v0/routing/ipsec/data/:hostname</code></p> <ul> <li>hostname can be either the device hostname or id</li> </ul> <p>Input:</p> <p>-</p> <p>Example:</p> <div class=highlight><pre><span></span><code>curl -H &#39;Authorization: Bearer YOURAPITOKENHERE&#39; https://foo.example/api/v0/routing/ipsec/data/localhost
+</code></pre></div> <h3 id=list_ipsec><code>list_ipsec</code></h3> <p>List the VPN tunnels of a device.</p> <p>Route: <code>/api/v0/routing/ipsec/data/:hostname</code></p> <ul> <li>hostname can be either the device hostname or id</li> </ul> <p>Input:</p> <p>-</p> <p>Example:</p> <div class=highlight><pre><span></span><code>curl -H &#39;Authorization: Bearer YOURAPITOKENHERE&#39; https://foo.example/api/v0/routing/ipsec/data/localhost
 </code></pre></div> <p>Output:</p> <div class=highlight><pre><span></span><code><span class=p>{</span>
 <span class=w>    </span><span class=nt>&quot;status&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;ok&quot;</span><span class=p>,</span>
 <span class=w>    </span><span class=nt>&quot;message&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;&quot;</span><span class=p>,</span>
-<span class=w>    </span><span class=nt>&quot;count&quot;</span><span class=p>:</span><span class=w> </span><span class=mi>0</span><span class=p>,</span>
+<span class=w>    </span><span class=nt>&quot;count&quot;</span><span class=p>:</span><span class=w> </span><span class=mi>1</span><span class=p>,</span>
 <span class=w>    </span><span class=nt>&quot;ipsec&quot;</span><span class=p>:</span><span class=w> </span><span class=p>[</span>
-<span class=w>        </span><span class=nt>&quot;tunnel_id&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;1&quot;</span><span class=p>,</span>
-<span class=w>        </span><span class=nt>&quot;device_id&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;1&quot;</span><span class=p>,</span>
-<span class=w>        </span><span class=nt>&quot;peer_port&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;0&quot;</span><span class=p>,</span>
-<span class=w>        </span><span class=nt>&quot;peer_addr&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;127.0.0.1&quot;</span><span class=p>,</span>
-<span class=w>        </span><span class=nt>&quot;local_addr&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;127.0.0.2&quot;</span><span class=p>,</span>
-<span class=w>        </span><span class=nt>&quot;local_port&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;0&quot;</span><span class=p>,</span>
-<span class=w>        </span><span class=nt>&quot;tunnel_name&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;&quot;</span><span class=p>,</span>
-<span class=w>        </span><span class=nt>&quot;tunnel_status&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;active&quot;</span>
+<span class=w>        </span><span class=p>{</span>
+<span class=w>            </span><span class=nt>&quot;hostname&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;localhost&quot;</span><span class=p>,</span>
+<span class=w>            </span><span class=nt>&quot;tunnel_id&quot;</span><span class=p>:</span><span class=w> </span><span class=mi>1</span><span class=p>,</span>
+<span class=w>            </span><span class=nt>&quot;device_id&quot;</span><span class=p>:</span><span class=w> </span><span class=mi>1</span><span class=p>,</span>
+<span class=w>            </span><span class=nt>&quot;tunnel_index&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;127.0.0.1&quot;</span><span class=p>,</span>
+<span class=w>            </span><span class=nt>&quot;peer_port&quot;</span><span class=p>:</span><span class=w> </span><span class=mi>0</span><span class=p>,</span>
+<span class=w>            </span><span class=nt>&quot;peer_addr&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;127.0.0.1&quot;</span><span class=p>,</span>
+<span class=w>            </span><span class=nt>&quot;local_addr&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;127.0.0.2&quot;</span><span class=p>,</span>
+<span class=w>            </span><span class=nt>&quot;local_port&quot;</span><span class=p>:</span><span class=w> </span><span class=mi>0</span><span class=p>,</span>
+<span class=w>            </span><span class=nt>&quot;tunnel_name&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;site-to-site&quot;</span><span class=p>,</span>
+<span class=w>            </span><span class=nt>&quot;tunnel_status&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;active&quot;</span>
+<span class=w>        </span><span class=p>}</span>
 <span class=w>    </span><span class=p>]</span>
 <span class=p>}</span>
-</code></pre></div> <blockquote> <p>Note: this call shows only the active VPN sessions, not all the configured sessions.</p> </blockquote> <h3 id=list_ospf><code>list_ospf</code></h3> <p>List the current OSPF neighbours.</p> <p>Route: <code>/api/v0/ospf</code></p> <p>Input:</p> <ul> <li>hostname = Either the devices hostname or id.</li> </ul> <p>Example:</p> <div class=highlight><pre><span></span><code>curl -H &#39;Authorization: Bearer YOURAPITOKENHERE&#39; https://foo.example/api/v0/ospf
+</code></pre></div> <p><code>tunnel_status</code> is one of active, idle, negotiating, down, disabled or unknown.</p> <h3 id=list_ospf><code>list_ospf</code></h3> <p>List the current OSPF neighbours.</p> <p>Route: <code>/api/v0/ospf</code></p> <p>Input:</p> <ul> <li>hostname = Either the devices hostname or id.</li> </ul> <p>Example:</p> <div class=highlight><pre><span></span><code>curl -H &#39;Authorization: Bearer YOURAPITOKENHERE&#39; https://foo.example/api/v0/ospf
 curl -H &#39;Authorization: Bearer YOURAPITOKENHERE&#39; https://foo.example/api/v0/ospf?hostname=host.example.com
 </code></pre></div> <p>Output:</p> <div class=highlight><pre><span></span><code><span class=p>{</span>
 <span class=w> </span><span class=nt>&quot;status&quot;</span><span class=p>:</span><span class=w> </span><span class=s2>&quot;ok&quot;</span><span class=p>,</span>
