@@ -287,10 +287,10 @@ systemctl enable snmpd
 systemctl restart snmpd
 </code></pre></div> <h2 id=cron-job>Cron job</h2> <div class=highlight><pre><span></span><code>cp /opt/librenms/dist/librenms.cron /etc/cron.d/librenms
 chmod 644 /etc/cron.d/librenms
-</code></pre></div> <div class="admonition note"> <p class=admonition-title>Note</p> <p>By default, cron uses only a small set of environment variables. The cron job can therefore need proxy variables. You can also put the proxy settings in <code>config.php</code>. A later step creates the <code>config.php</code> file. After the install, read this page: <a href=https://docs.librenms.org//Support/Configuration/#proxy-support>https://docs.librenms.org//Support/Configuration/#proxy-support</a></p> </div> <h2 id=enable-the-scheduler>Enable the scheduler</h2> <div class=highlight><pre><span></span><code>cp /opt/librenms/dist/librenms-scheduler.service /opt/librenms/dist/librenms-scheduler.timer /etc/systemd/system/
+</code></pre></div> <div class="admonition note"> <p class=admonition-title>Note</p> <p>By default, cron uses only a small set of environment variables. The cron job can therefore need proxy variables. You can also put the proxy settings in <code>config.php</code>. A later step creates the <code>config.php</code> file. After the install, read this page: <a href=https://docs.librenms.org//Support/Configuration/#proxy-support>https://docs.librenms.org//Support/Configuration/#proxy-support</a></p> </div> <h2 id=enable-the-scheduler>Enable the scheduler</h2> <div class=highlight><pre><span></span><code>cp /opt/librenms/dist/librenms-scheduler.service /etc/systemd/system/
 
-systemctl enable librenms-scheduler.timer
-systemctl start librenms-scheduler.timer
+systemctl daemon-reload
+systemctl enable --now librenms-scheduler.service
 </code></pre></div> <h2 id=enable-logrotate>Enable logrotate</h2> <p>LibreNMS keeps logs in <code>/opt/librenms/logs</code>. These logs become large with time. To rotate the old logs, use the supplied logrotate configuration file:</p> <div class=highlight><pre><span></span><code>cp /opt/librenms/misc/librenms.logrotate /etc/logrotate.d/librenms
 chmod 644 /etc/logrotate.d/librenms
 </code></pre></div> <h2 id=web-installer>Web installer</h2> <p>Open the web installer. Then obey the instructions on the screen.</p> <p><a href=http://librenms.example.com/install>http://librenms.example.com/install</a></p> <p>The web installer can ask you to create a <code>config.php</code> file in your LibreNMS install location. Copy the content from the screen into the file. Then set the permissions on <code>config.php</code> with this command:</p> <div class=highlight><pre><span></span><code>chown librenms:librenms /opt/librenms/config.php
